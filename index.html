@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهسا و محمد</title>
+
+<!-- OG Preview -->
+<meta property="og:title" content="مهسا و محمد | جشن ازدواج">
+<meta property="og:description" content="شبی برای آغاز یک عشق جاودانه">
+<meta property="og:image" content="https://mohammadragheb75.github.io/wedding/photo.jpg">
+<meta property="og:type" content="website">
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma, sans-serif;
+  direction:rtl;
+  text-align:center;
+  background:linear-gradient(135deg,#fff0f5,#ffe4e1);
+  overflow-x:hidden;
+}
+
+/* رز شناور */
+.rose{
+  position:fixed;
+  top:-50px;
+  animation:fall linear infinite;
+  opacity:0.8;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg); }
+}
+
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+/* اسم‌ها با استیکر */
+.names{
+  font-size:28px;
+  margin-top:10px;
+  color:#880e4f;
+  font-weight:bold;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  align-items:center;
+}
+
+.divider{
+  width:60px;
+  height:2px;
+  background:linear-gradient(to right,#d4af37,#fff,#d4af37);
+}
+
+/* شعر عاشقانه */
+.poem{
+  margin-top:15px;
+  font-size:16px;
+  line-height:2.3;
+  color:#6a1b9a;
+}
+
+img{
+  width:100%;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.info{
+  background:rgba(255,255,255,0.95);
+  padding:20px;
+  margin-top:25px;
+  border-radius:20px;
+  line-height:2;
+  font-size:16px;
+}
+
+.countdown{
+  margin-top:20px;
+  font-size:18px;
+  color:#ad1457;
+  font-weight:bold;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:15px;
+  background:#c2185b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.navbtn{
+  display:block;
+  margin:10px auto;
+  padding:12px;
+  width:85%;
+  max-width:330px;
+  background:#880e4f;
+  color:white;
+  text-decoration:none;
+  border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Modal پلی موزیک -->
+<div id="musicModal" style="
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+">
+  <div style="
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    max-width:300px;
+    font-family:tahoma,sans-serif;
+  ">
+    <p style="font-size:16px; line-height:1.5;">برای شنیدن موزیک عاشقانه، روی «پخش موزیک» بزنید 🎵</p>
+    <button onclick="startMusic()" style="
+      padding:10px 20px;
+      border:none;
+      border-radius:12px;
+      background:#c2185b;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:10px;
+    ">پخش موزیک</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="names">
+  👰🏻 مهسا
+  <div class="divider"></div>
+  🤵🏻 محمد
+</div>
+
+<div class="poem">
+«عشق آمد و شد چو خونم اندر رگ و پوست<br>
+تا کرد مرا تهی و پر کرد ز دوست»<br><br>
+در شب وصال،<br>
+آغاز فصل جاودانگی ما را<br>
+در کنارمان باشید ✨
+</div>
+
+<img src="photo.jpg" alt="Wedding">
+
+<div class="info">
+📍 باغ تالار پارادایس پرنس<br>
+اتوبان خلیج فارس – ۵ کیلومتر بعد از شهر آفتاب – جهان آباد پایین<br><br>
+🗓 ۱۲ اسفند ۱۴۰۴<br>
+⏰ ساعت ۱۹:۰۰
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<br><br>
+<strong>مسیریابی آنلاین</strong>
+
+<a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=باغ+تالار+پارادایس+پرنس" target="_blank">Google Maps</a>
+<a class="navbtn" href="https://waze.com/ul?q=باغ%20تالار%20پارادایس%20پرنس&navigate=yes" target="_blank">Waze</a>
+<a class="navbtn" href="https://neshan.org/maps/search/باغ%20تالار%20پارادایس%20پرنس" target="_blank">نشان</a>
+<a class="navbtn" href="https://balad.ir/search/باغ%20تالار%20پارادایس%20پرنس" target="_blank">بلد</a>
+
+<audio id="bgMusic" loop playsinline>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+// تایمر
+var weddingDate = new Date("March 2, 2026 19:00:00").getTime();
+setInterval(function(){
+  var now = new Date().getTime();
+  var distance = weddingDate - now;
+  var days = Math.floor(distance/(1000*60*60*24));
+  var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  document.getElementById("countdown").innerHTML =
+  "⏳ " + days + " روز و " + hours + " ساعت تا شب وصال";
+},1000);
+
+// Modal پلی موزیک
+function startMusic(){
+  var music=document.getElementById("bgMusic");
+  music.play().catch(()=>{});
+  document.getElementById("musicModal").style.display="none";
+}
+
+// اولین لمس = فعال شدن قطعی موزیک
+document.addEventListener("click",function(){
+  document.getElementById("bgMusic").play();
+},{once:true});
+
+// رزهای شناور
+for(let i=0;i<15;i++){
+  let rose=document.createElement("div");
+  rose.className="rose";
+  rose.innerHTML="🌹";
+  rose.style.left=Math.random()*100+"vw";
+  rose.style.animationDuration=(6+Math.random()*6)+"s";
+  rose.style.fontSize=(18+Math.random()*18)+"px";
+  document.body.appendChild(rose);
+}
+</script>
+
+</body>
+</html>
+
