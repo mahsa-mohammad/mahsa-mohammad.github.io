@@ -8,7 +8,7 @@
 <!-- OG Preview -->
 <meta property="og:title" content="مهسا و محمد | جشن ازدواج">
 <meta property="og:description" content="شبی برای آغاز یک عشق جاودانه">
-<meta property="og:image" content="https://mohammadragheb75.github.io/wedding/photo.jpg">
+<meta property="og:image" content="https://mahsa-mohammad.github.io/photo.jpg">
 <meta property="og:type" content="website">
 
 <style>
@@ -40,7 +40,6 @@ body{
   z-index:2;
 }
 
-/* اسم‌ها با استیکر */
 .names{
   font-size:28px;
   margin-top:10px;
@@ -58,7 +57,6 @@ body{
   background:linear-gradient(to right,#d4af37,#fff,#d4af37);
 }
 
-/* شعر عاشقانه */
 .poem{
   margin-top:15px;
   font-size:16px;
@@ -116,7 +114,6 @@ button{
 
 <body>
 
-<!-- Modal پلی موزیک -->
 <div id="musicModal" style="
   position:fixed;
   top:0; left:0;
@@ -125,27 +122,17 @@ button{
   display:flex;
   justify-content:center;
   align-items:center;
-  z-index:9999;
-">
+  z-index:9999;">
   <div style="
     background:white;
     padding:25px;
     border-radius:20px;
     text-align:center;
-    max-width:300px;
-    font-family:tahoma,sans-serif;
-  ">
-    <p style="font-size:16px; line-height:1.5;">برای شنیدن موزیک عاشقانه، روی «پخش موزیک» بزنید 🎵</p>
-    <button onclick="startMusic()" style="
-      padding:10px 20px;
-      border:none;
-      border-radius:12px;
-      background:#c2185b;
-      color:white;
-      font-size:16px;
-      cursor:pointer;
-      margin-top:10px;
-    ">پخش موزیک</button>
+    max-width:300px;">
+    <p style="font-size:16px; line-height:1.5;">
+      برای شنیدن موزیک عاشقانه، روی «پخش موزیک» بزنید 🎵
+    </p>
+    <button onclick="startMusic()">پخش موزیک</button>
   </div>
 </div>
 
@@ -154,15 +141,15 @@ button{
 <div class="names">
   👰🏻 مهسا
   <div class="divider"></div>
-  🤵🏻 محمد
+  محمد 🤵🏻
 </div>
 
 <div class="poem">
 «عشق آمد و شد چو خونم اندر رگ و پوست<br>
 تا کرد مرا تهی و پر کرد ز دوست»<br><br>
-در شب وصال،<br>
-آغاز فصل جاودانگی ما را<br>
-در کنارمان باشید ✨
+در شب وصال<br>
+آغاز فصل جاودانگی ما<br>
+خوشحال می‌شویم در کنارمان باشید ✨
 </div>
 
 <img src="photo.jpg" alt="Wedding">
@@ -179,10 +166,13 @@ button{
 <br><br>
 <strong>مسیریابی آنلاین</strong>
 
-<a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=باغ+تالار+پارادایس+پرنس" target="_blank">Google Maps</a>
-<a class="navbtn" href="https://waze.com/ul?q=باغ%20تالار%20پارادایس%20پرنس&navigate=yes" target="_blank">Waze</a>
-<a class="navbtn" href="https://neshan.org/maps/search/باغ%20تالار%20پارادایس%20پرنس" target="_blank">نشان</a>
-<a class="navbtn" href="https://balad.ir/search/باغ%20تالار%20پارادایس%20پرنس" target="_blank">بلد</a>
+<a class="navbtn" href="https://www.google.com/maps?q=35.5214460,51.3263090" target="_blank">Google Maps</a>
+
+<a class="navbtn" href="https://waze.com/ul?ll=35.5214460,51.3263090&navigate=yes" target="_blank">Waze</a>
+
+<a class="navbtn" href="https://neshan.org/maps/@35.5214460,51.3263090,15z" target="_blank">نشان</a>
+
+<a class="navbtn" href="https://balad.ir/location?latitude=35.5214460&longitude=51.3263090" target="_blank">بلد</a>
 
 <audio id="bgMusic" loop playsinline>
 <source src="music.mp3" type="audio/mpeg">
@@ -202,14 +192,13 @@ setInterval(function(){
   "⏳ " + days + " روز و " + hours + " ساعت تا شب وصال";
 },1000);
 
-// Modal پلی موزیک
+// موزیک
 function startMusic(){
   var music=document.getElementById("bgMusic");
   music.play().catch(()=>{});
   document.getElementById("musicModal").style.display="none";
 }
 
-// اولین لمس = فعال شدن قطعی موزیک
 document.addEventListener("click",function(){
   document.getElementById("bgMusic").play();
 },{once:true});
